@@ -28,6 +28,7 @@ return {
 					{ key = "SPC g", desc = "Gitsigns" },
 					{ key = "SPC c", desc = "Snacks" },
 					{ key = "SPC n", desc = "Noice" },
+					{ key = "SPC ?", desc = "Cheat Sheet" },
 				},
 			},
 			formats = {
