@@ -37,6 +37,7 @@ return {
 			{ "<leader>g", group = "Gitsigns" },
 			{ "<leader>c", group = "Snacks" },
 			{ "<leader>n", group = "Noice" },
+			{ "<leader>r", group = "Rust" },
 		})
 	end,
 }

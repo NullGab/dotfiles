@@ -19,6 +19,7 @@ return {
 			liquid = { "prettier" },
 			lua = { "stylua" },
 			python = { "isort", "black" },
+			rust = { "rustfmt" }, -- installed by rustup, not mason
 			sql = { "sql_formatter" },
 			mysql = { "sql_formatter" },
 			plsql = { "sql_formatter" },
@@ -29,6 +30,8 @@ return {
 			timeout_ms = 1000,
 		},
 		formatters = {
+			-- edition for loose .rs files; Cargo.toml wins inside a project
+			rustfmt = { options = { default_edition = "2024" } },
 			-- PostgreSQL dialect, uppercase keywords
 			sql_formatter = {
 				prepend_args = { "--language", "postgresql", "--config", '{"keywordCase": "upper"}' },

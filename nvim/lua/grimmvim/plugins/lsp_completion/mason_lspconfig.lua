@@ -91,6 +91,14 @@ return {
 					},
 				},
 			},
+			-- rust_analyzer (installed by rustup so it matches the toolchain)
+			rust_analyzer = {
+				settings = {
+					["rust-analyzer"] = {
+						check = { command = "clippy" }, -- runs on :w
+					},
+				},
+			},
 			clangd = {},
 			pyright = {},
 			html = {},

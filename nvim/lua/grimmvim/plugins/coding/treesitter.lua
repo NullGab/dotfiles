@@ -43,6 +43,8 @@ return {
 			"c",
 			"cpp",
 			"python",
+			"rust",
+			"toml",
 		},
 		sync_install = false,
 		auto_install = true,

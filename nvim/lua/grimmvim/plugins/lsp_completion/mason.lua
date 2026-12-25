@@ -48,6 +48,7 @@ return {
 				{ "clang-format" },
 				{ "sqls" },
 				{ "sql-formatter" },
+				{ "tree-sitter-cli" }, -- nvim-treesitter needs it to build parsers
 			},
 			auto_update = true,
 			run_on_start = true,

@@ -18,6 +18,7 @@ local groups = {
 	{ "<leader>b", "Buffers" },
 	{ "<leader>p", "Panes" },
 	{ "<leader>o", "Options" },
+	{ "<leader>r", "Rust (in .rs files)" },
 }
 
 -- plugin keys that only exist inside plugin windows/menus, so they can't be read live
