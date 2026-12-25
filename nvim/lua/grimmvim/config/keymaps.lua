@@ -108,13 +108,13 @@ map(
 map(
 	"n",
 	"<leader>ln",
-	":lua vim.diagnostic.goto_next()<cr>",
+	"<cmd>lua vim.diagnostic.jump({ count = 1, float = true })<cr>",
 	{ desc = "LSP Next Diagnostic", noremap = true, silent = true }
 )
 map(
 	"n",
 	"<leader>lN",
-	":lua vim.diagnostic.goto_prev()<cr>",
+	"<cmd>lua vim.diagnostic.jump({ count = -1, float = true })<cr>",
 	{ desc = "LSP Previous Diagnostic", noremap = true, silent = true }
 )
 map("n", "<leader>lr", ":lua vim.lsp.buf.references()<cr>", { desc = "LSP References", noremap = true, silent = true })

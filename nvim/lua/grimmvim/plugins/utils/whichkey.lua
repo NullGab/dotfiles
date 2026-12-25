@@ -1,6 +1,6 @@
 return {
 	"folke/which-key.nvim",
-	event = "CursorMoved",
+	event = "VeryLazy",
 	config = function()
 		local wk = require("which-key")
 		-- disable missing-fields warning using lua annotations
@@ -22,20 +22,21 @@ return {
 				padding = { 1, 1 }, -- extra window padding [top/bottom, right/left]
 				no_overlap = true,
 			},
-			wk.add({
-				{ "<leader>f", group = "Telescope" },
-				{ "<leader>s", group = "Sessions" },
-				{ "<leader>e", group = "File Tree" },
-				{ "<leader>u", group = "Undotree" },
-				{ "<leader>l", group = "LSP" },
-				{ "<leader>o", group = "Options Commands" },
-				{ "<leader>b", group = "Buffer" },
-				{ "<leader>p", group = "Pane" },
-				{ "<leader>t", group = "Terminal" },
-				{ "<leader>g", group = "Gitsigns" },
-				{ "<leader>c", group = "Snacks" },
-				{ "<leader>n", group = "Noice" },
-			}),
+		})
+
+		wk.add({
+			{ "<leader>f", group = "Find (Snacks)" },
+			{ "<leader>F", group = "Format" },
+			{ "<leader>s", group = "Sessions" },
+			{ "<leader>e", group = "File Tree" },
+			{ "<leader>u", group = "Undotree" },
+			{ "<leader>l", group = "LSP" },
+			{ "<leader>o", group = "Options Commands" },
+			{ "<leader>b", group = "Buffer" },
+			{ "<leader>p", group = "Pane" },
+			{ "<leader>g", group = "Gitsigns" },
+			{ "<leader>c", group = "Snacks" },
+			{ "<leader>n", group = "Noice" },
 		})
 	end,
 }

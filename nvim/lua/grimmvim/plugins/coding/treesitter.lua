@@ -50,7 +50,7 @@ return {
 			enable = true,
 			additional_vim_regex_highlighting = false,
 		},
-		inndent = {
+		indent = {
 			enable = true,
 		},
 		incremental_selection = {

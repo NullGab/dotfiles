@@ -176,14 +176,8 @@ return {
 		{
 			mode = "n",
 			"<leader>fD",
-			':lua require("snacks").picker.files({cwd=vim.fn.expand("~/.local/share/config_dotfiles/")})<cr>',
+			':lua require("snacks").picker.files({cwd=vim.fn.expand("~/dotfiles/")})<cr>',
 			desc = "Find Dotfiles",
-		},
-		{
-			mode = "n",
-			"<leader>fB",
-			':lua require("snacks").picker.files({cwd=vim.fn.expand("~/.local/share/bookmarks/")})<cr>',
-			desc = "Find Bookmarks",
 		},
 		{
 			mode = "n",

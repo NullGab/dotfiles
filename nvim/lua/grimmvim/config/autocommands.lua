@@ -35,12 +35,12 @@ vim.api.nvim_create_autocmd("ExitPre", {
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "markdown",
 	callback = function()
-		vim.opt.wrap = false
-		vim.opt.linebreak = true
-		vim.opt.tabstop = 2
-		vim.opt.shiftwidth = 2
-		vim.bo.softtabstop = 2
-		vim.opt.expandtab = true
+		vim.opt_local.wrap = false
+		vim.opt_local.linebreak = true
+		vim.opt_local.tabstop = 2
+		vim.opt_local.shiftwidth = 2
+		vim.opt_local.softtabstop = 2
+		vim.opt_local.expandtab = true
 	end,
 })
 
@@ -70,8 +70,17 @@ vim.api.nvim_create_autocmd("User", {
 	end,
 })
 
--- save text on change
-vim.api.nvim_create_autocmd({ "TextChanged", "TextChangedI" }, {
-	pattern = "*",
-	command = "silent! write",
+-- auto-save when leaving insert mode, after normal-mode edits, or on focus loss.
+-- uses noautocmd so auto-saves don't trigger format-on-save; a manual :w still formats.
+vim.api.nvim_create_autocmd({ "InsertLeave", "TextChanged", "FocusLost" }, {
+	group = vim.api.nvim_create_augroup("AutoSave", { clear = true }),
+	callback = function(args)
+		local bo = vim.bo[args.buf]
+		if bo.buftype ~= "" or not bo.modifiable or bo.readonly or vim.api.nvim_buf_get_name(args.buf) == "" then
+			return
+		end
+		vim.api.nvim_buf_call(args.buf, function()
+			vim.cmd("silent! noautocmd update")
+		end)
+	end,
 })

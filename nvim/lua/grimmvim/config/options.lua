@@ -37,7 +37,7 @@ opt.expandtab = true
 
 opt.fillchars = { eob = " " }
 
-opt.clipboard = "unnamedplus"
+opt.clipboard:append("unnamedplus")
 opt.backspace = "indent,eol,start"
 
 opt.hlsearch = true

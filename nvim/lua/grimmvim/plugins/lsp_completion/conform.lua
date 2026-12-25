@@ -1,6 +1,7 @@
 return {
 	"stevearc/conform.nvim",
-	event = { "InsertEnter", "LspAttach" },
+	event = { "BufWritePre" },
+	cmd = { "ConformInfo" },
 	opts = {
 		formatters_by_ft = {
 			javascript = { "biome" },
@@ -8,7 +9,7 @@ return {
 			javascriptreact = { "biome" },
 			typescriptreact = { "biome" },
 			json = { "biome" },
-			jsoc = { "biome" },
+			jsonc = { "biome" },
 			svelte = { "prettier" },
 			css = { "biome" },
 			html = { "prettier" },
@@ -18,11 +19,20 @@ return {
 			liquid = { "prettier" },
 			lua = { "stylua" },
 			python = { "isort", "black" },
+			sql = { "sql_formatter" },
+			mysql = { "sql_formatter" },
+			plsql = { "sql_formatter" },
+			pgsql = { "sql_formatter" },
 		},
 		format_on_save = {
-			lsp_fallback = true,
-			async = false,
+			lsp_format = "fallback",
 			timeout_ms = 1000,
+		},
+		formatters = {
+			-- PostgreSQL dialect, uppercase keywords
+			sql_formatter = {
+				prepend_args = { "--language", "postgresql", "--config", '{"keywordCase": "upper"}' },
+			},
 		},
 	},
 	keys = {
@@ -31,7 +41,7 @@ return {
 			"<leader>Fm",
 			function()
 				require("conform").format({
-					lsp_fallback = true,
+					lsp_format = "fallback",
 					timeout_ms = 1000,
 				})
 			end,

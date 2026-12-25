@@ -1,6 +1,6 @@
 return {
-	"williamboman/mason.nvim",
-	lazy = true,
+	"mason-org/mason.nvim",
+	cmd = { "Mason", "MasonInstall", "MasonUpdate", "MasonLog" },
 	dependencies = {
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
 	},
@@ -34,6 +34,7 @@ return {
 				{ "css-lsp" },
 				{ "pyright" },
 				{ "black" },
+				{ "isort" },
 				{ "autopep8" },
 				{ "json-lsp" },
 				{ "prettier" },
@@ -45,7 +46,8 @@ return {
 				{ "tailwindcss-language-server" },
 				{ "clangd" },
 				{ "clang-format" },
-        {"sqlss"},
+				{ "sqls" },
+				{ "sql-formatter" },
 			},
 			auto_update = true,
 			run_on_start = true,

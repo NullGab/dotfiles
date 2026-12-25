@@ -27,8 +27,8 @@ return {
 		{
 			mode = "n",
 			"<leader>gd",
-			":Gitsigns toggle_deleted<CR>",
-			desc = "Gitsigns Toggle Deleted",
+			":Gitsigns preview_hunk_inline<CR>",
+			desc = "Gitsigns Preview Hunk Inline",
 		},
 		{
 			mode = "n",
@@ -39,13 +39,13 @@ return {
 		{
 			mode = "n",
 			"<leader>gp",
-			":Gitsigns prev_hunk<CR>",
+			":Gitsigns nav_hunk prev<CR>",
 			desc = "Gitsigns Previous Hunk",
 		},
 		{
 			mode = "n",
 			"<leader>gn",
-			":Gitsigns next_hunk<CR>",
+			":Gitsigns nav_hunk next<CR>",
 			desc = "Gitsigns Next Hunk",
 		},
 		{
